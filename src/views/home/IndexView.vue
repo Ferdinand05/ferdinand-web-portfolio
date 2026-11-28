@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 import AnimatedContent from '@/component/AnimatedContent/AnimatedContent.vue'
 import DecryptedText from '@/component/DecryptedText/DecryptedText.vue'
-import FooterComponent from '@/components/FooterComponent.vue'
-import HomeCard from '@/components/HomeCard.vue'
-import NavigationBar from '@/components/NavigationBar.vue'
-import SkillSection from '@/components/SkillSection.vue'
+import FooterComponent from '@/component/components/FooterComponent.vue'
+import HomeCard from '@/component/components/HomeCard.vue'
+import NavigationBar from '@/component/components/NavigationBar.vue'
+import SkillSection from '@/component/components/SkillSection.vue'
 import type { IHomeCard } from '@/types'
 import { fire, shoot } from '@/utils/confetti'
 import { useWindowScroll } from '@vueuse/core'
@@ -50,14 +50,15 @@ watch(y, (val) => {
   }
 })
 
-const selectedProjects = ref<IHomeCard[]>(cards)
+const sortedProjects = [...cards].sort((a, b) => (b.id ?? 0) - (a.id ?? 0))
+const projectCategories = ['All', 'Web Apps', 'Mobile Apps', 'Landing Pages', 'Dashboards']
+const selectedProjects = ref<IHomeCard[]>(sortedProjects)
 const activeProjectFilter = ref('All')
 type ContributionDay = { date: string; count: number; level: number }
 const contributionTotal = ref<number | null>(null)
 const contributionDays = ref<ContributionDay[]>([])
 const contributionError = ref(false)
 const contributionLoading = ref(true)
-const contributionTooltip = ref('')
 
 onMounted(async () => {
   try {
@@ -78,16 +79,17 @@ onMounted(async () => {
 
 function filterProjects(category: string) {
   activeProjectFilter.value = category
-  selectedProjects.value = category === 'All' ? cards : cards.filter((project) => project.category === category)
+  selectedProjects.value =
+    category === 'All'
+      ? sortedProjects
+      : sortedProjects.filter((project) => project.category === category)
 }
 
 function formatContributionDate(date: string) {
   return new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))
 }
 
-function showContribution(day: ContributionDay) {
-  contributionTooltip.value = `${formatContributionDate(day.date)} · ${day.count} ${day.count === 1 ? 'contribution' : 'contributions'}`
-}
+
 </script>
 
 <template>
@@ -211,12 +213,12 @@ function showContribution(day: ContributionDay) {
             Selected <span class="font-playfair italic text-indigo-600">Solutions</span>
           </h2>
           <p class="section-description mb-8 text-center md:text-left">
-            A selection of web apps, landing pages, and dashboards I have built.
+            A selection of web apps, mobile apps, landing pages, and dashboards I have built.
           </p>
 
           <div class="project-filters mb-10" role="group" aria-label="Filter projects by category">
             <button
-              v-for="category in ['All', 'Web Apps', 'Landing Pages', 'Dashboards']"
+              v-for="category in projectCategories"
               :key="category"
               type="button"
               class="project-filter"

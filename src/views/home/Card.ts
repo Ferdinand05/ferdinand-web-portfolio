@@ -88,4 +88,24 @@ export const cards: IHomeCard[] = [
     category: 'Web Apps',
     link: 'https://github.com/Ferdinand05/frontend_ecommerce',
   },
+  {
+    id:  9,
+    img: [
+      '/logisync/dashboard',
+      '/logisync/dashboard2',
+      '/logisync/dashboard3',
+      '/logisync/dashboard4',
+      '/logisync/dashboard5',
+      '/logisync/mobile',
+      '/logisync/mobile2',
+      '/logisync/mobile3',
+      '/logisync/mobile4',
+      '/logisync/mobile5',
+    ],
+    title: "Logisync - Warehouse Management System",
+    body: "Logisync streamlines warehouse operations by replacing manual paper-based tracking with a digital system. Staff can quickly record inbound and outbound goods, perform inventory audits, and access transaction history from the field—all from their smartphone. Key Capabilities: Real-time barcode scanning for fast data entry, Stock inbound and outbound transaction logging, Inventory count audits (opname) with discrepancy tracking, Transaction history with filtering and search, Per-location stock visibility",
+    stacks: ["Laravel as Backend API", "MySQL", "Ionic Vue", "Filament for Dashboard Admin"],
+    "category": "Mobile Apps",
+    "link" : 'https://github.com/Ferdinand05/logisync_mobile_apps'
+  }
 ]
